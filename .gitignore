@@ -1,0 +1,12 @@
+gallery.html
+gallery.py
+dataset/
+images/
+models/
+results/
+venv/
+venv2/
+__pycache__/
+*.pyc
+.env
+config.py
