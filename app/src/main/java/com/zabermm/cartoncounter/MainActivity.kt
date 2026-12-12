@@ -1,14 +1,14 @@
 package com.zabermm.cartoncounter
 
-import android.app.Activity
 import android.os.Bundle
 import android.graphics.Color
 import android.view.Gravity
 import android.view.ViewGroup
 import android.widget.*
+import androidx.activity.ComponentActivity
 import androidx.activity.result.contract.ActivityResultContracts
 
-class MainActivity : Activity() {
+class MainActivity : ComponentActivity() {
 
     private lateinit var preview: ImageView
     private lateinit var status: TextView
@@ -16,10 +16,20 @@ class MainActivity : Activity() {
     private fun dp(value: Int): Int =
         (value * resources.displayMetrics.density).toInt()
 
+    private val picker = registerForActivityResult(
+        ActivityResultContracts.GetContent()
+    ) { uri ->
+        if (uri != null) {
+            preview.setImageURI(uri)
+            status.text = "ছবি নির্বাচন করা হয়েছে।"
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
         val scroll = ScrollView(this)
+
         val layout = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(20), dp(28), dp(20), dp(28))
@@ -28,15 +38,6 @@ class MainActivity : Activity() {
 
         scroll.addView(layout)
         setContentView(scroll)
-
-        val picker = registerForActivityResult(
-            ActivityResultContracts.GetContent()
-        ) { uri ->
-            if (uri != null) {
-                preview.setImageURI(uri)
-                status.text = "ছবি নির্বাচন করা হয়েছে।"
-            }
-        }
 
         val title = TextView(this).apply {
             text = "AI CARTON COUNTER"
@@ -87,7 +88,10 @@ class MainActivity : Activity() {
         layout.addView(title)
         layout.addView(subtitle)
 
-        layout.addView(Space(this), LinearLayout.LayoutParams(1, dp(24)))
+        layout.addView(
+            Space(this),
+            LinearLayout.LayoutParams(1, dp(24))
+        )
 
         layout.addView(
             preview,
